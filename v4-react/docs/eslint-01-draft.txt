@@ -1,0 +1,17 @@
+﻿
+D:\Study\课程资料\大三上学期\基于wed的网络编程\第十周\todo-ts\src\storage.ts
+   6:8   warning  Function 'loadTodos' has a complexity of 13. Maximum allowed is 10  complexity
+  12:19  error    Unexpected any. Specify a different type                            @typescript-eslint/no-explicit-any
+  17:9   warning  Blocks are nested too deeply (4). Maximum allowed is 3              max-depth
+  18:11  warning  Blocks are nested too deeply (5). Maximum allowed is 3              max-depth
+  19:13  warning  Blocks are nested too deeply (6). Maximum allowed is 3              max-depth
+  20:15  warning  Blocks are nested too deeply (7). Maximum allowed is 3              max-depth
+  21:17  warning  Blocks are nested too deeply (8). Maximum allowed is 3              max-depth
+
+D:\Study\课程资料\大三上学期\基于wed的网络编程\第十周\todo-ts\src\ui.ts
+  101:11  warning  Blocks are nested too deeply (4). Maximum allowed is 3  max-depth
+  119:11  warning  Blocks are nested too deeply (4). Maximum allowed is 3  max-depth
+  137:11  warning  Blocks are nested too deeply (4). Maximum allowed is 3  max-depth
+
+✖ 10 problems (1 error, 9 warnings)
+
