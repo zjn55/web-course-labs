@@ -52,9 +52,12 @@ h1 small {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
   font-size: 14px;
   outline: none;
 }
+
 
 #new-todo:focus {
   border-color: var(--accent);
@@ -169,3 +172,49 @@ h1 small {
   color: var(--muted);
   font-size: 12px;
 }
+
+/* ===== V4.1 主题 =====
+   所有颜色都走上面那批变量，切换主题时只改 :root 的变量值，
+   组件一个 prop 都不用往下传，<html data-theme> 一变整页跟着变 */
+[data-theme='dark'] {
+  --bg: #15181c;
+  --card: #1e2228;
+  --ink: #e6e8eb;
+  --muted: #98a1ab;
+  --line: #2c3339;
+  --accent: #58a6ff;
+  --danger: #ff7b72;
+}
+
+body {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-btn {
+  float: right;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 第二个消费者 TodoItem 根据自己的 theme 决定勾选框强调色 */
+.todo-item.is-dark .toggle {
+  accent-color: #58a6ff;
+}
+
+.todo-item.is-light .toggle {
+  accent-color: #2f6feb;
+}
+

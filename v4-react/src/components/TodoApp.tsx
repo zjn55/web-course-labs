@@ -4,6 +4,7 @@ import { addTodo, clearCompleted, countTodos, filterTodos, removeTodo, toggleTod
 import { loadTodos, saveTodos } from '../storage';
 import TodoForm from './TodoForm';
 import TodoList from './TodoList';
+import { useTheme } from './ThemeContext';
 
 const FILTERS: readonly { key: Filter; label: string }[] = [
   { key: 'all', label: '全部' },
@@ -14,14 +15,16 @@ const FILTERS: readonly { key: Filter; label: string }[] = [
 // TodoApp 是唯一持有业务 state 的组件：todos / 输入框文字 / 筛选条件 / 空输入提示
 // 其余三个组件都是"哑组件"，只接收 props、只回调事件
 export default function TodoApp() {
+  // 惰性初始化：首帧直接从 localStorage 读一次，后面 reload 不会再把数据读回来覆盖 state
   const [todos, setTodos] = useState<Todo[]>(() => loadTodos());
   const [text, setText] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [showEmptyError, setShowEmptyError] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
-  // 验证用：state 每变一次就在控制台打一份，便于和页面列表逐条对照
+  // 全应用唯一的写入副作用：todos 一变就整体写一次，其他地方一律不再调 saveTodos
   useEffect(() => {
-    console.log('[V4] todos =', todos);
+    saveTodos(todos);
   }, [todos]);
 
   // 所有增删改的统一入口：先浅拷贝出一份草稿，交给 todo.ts 里的纯函数改写，
@@ -30,7 +33,6 @@ export default function TodoApp() {
     const draft = todos.map((todo) => ({ ...todo }));
     mutator(draft);
     setTodos(draft);
-    saveTodos(draft);
   };
 
   // 添加：长度没变说明被业务规则拦下了（空串/纯空格），此时只提示、不清空输入框
@@ -44,7 +46,6 @@ export default function TodoApp() {
     setShowEmptyError(false);
     setText('');
     setTodos(draft);
-    saveTodos(draft);
   };
 
   const handleToggle = (id: number): void => {
@@ -72,6 +73,9 @@ export default function TodoApp() {
     <main className="app">
       <h1>
         待办清单 <small>V4.0</small>
+        <button id="theme-btn" type="button" className="theme-btn" onClick={toggleTheme}>
+          {theme === 'light' ? '切换深色' : '切换浅色'}
+        </button>
       </h1>
 
       <TodoForm value={text} onChange={setText} onSubmit={handleAdd} />

@@ -1,7 +1,9 @@
 import type { Todo } from '../todo';
+import { useTheme } from './ThemeContext';
 
 // TodoItem 只负责"画一条"，自己不存数据、也不直接改数据：
 // 数据 todo 由父组件下发（props 向下传），点击后调父组件给的回调（事件向上传）
+// V4.0 新增：作为第二个消费者，从 Context 里取 theme 决定自己的显示形态
 export interface TodoItemProps {
   todo: Todo;
   onToggle: (id: number) => void;
@@ -9,14 +11,17 @@ export interface TodoItemProps {
 }
 
 export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+  const { theme } = useTheme();
   const textClassName = todo.completed ? 'todo-text is-done' : 'todo-text';
+  const itemClassName = `todo-item is-${theme}`;
 
   return (
-    <li className="todo-item" data-id={todo.id}>
+    <li className={itemClassName} data-id={todo.id}>
       <input
         type="checkbox"
         className="toggle"
         checked={todo.completed}
+        aria-label={theme === 'dark' ? '切换完成状态（深色）' : '切换完成状态'}
         onChange={() => onToggle(todo.id)}
       />
       <span className={textClassName}>{todo.text}</span>
