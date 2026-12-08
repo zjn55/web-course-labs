@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Filter } from '../todo';
 import { countTodos, filterTodos } from '../todo';
 import { loadTodos, saveTodos } from '../storage';
@@ -38,7 +38,10 @@ export default function TodoPage() {
     setText('');
   };
 
-  const visibleTodos = filterTodos(todos, filter);
+  // useMemo 只给"过滤结果"用：filterTodos 每次都新造一个数组，
+  // 打字（text 变）时 todos / filter 都没变，没必要重算，更没必要换新引用。
+  const visibleTodos = useMemo(() => filterTodos(todos, filter), [todos, filter]);
+  // 计数是 O(n) 纯算术、不造新对象，没有必要缓存 —— 简单计算加 useMemo 只会多一层依赖维护
   const counts = countTodos(todos);
 
   return (
