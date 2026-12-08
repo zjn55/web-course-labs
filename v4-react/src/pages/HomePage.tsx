@@ -9,11 +9,11 @@ export default function HomePage() {
   return (
     <main className="app">
       <h1>
-        待办清单 <small>V4.0 RC</small>
+        待办清单 <small>V4.0</small>
       </h1>
 
       <p className="lead">
-        这是 W13 的路由入口页。Todo 的全部业务逻辑仍然在原组件里，
+        这是路由入口页。Todo 的增删改逻辑已收进 useTodos，页面只负责界面。
         首页只做一件事：把你送到 <code>/todos</code>。
       </p>
 
@@ -21,7 +21,7 @@ export default function HomePage() {
         <li>React 19 + TypeScript + Vite 构建</li>
         <li>todo.ts 纯函数逻辑层，storage.ts 做 unknown 入口校验</li>
         <li>ThemeProvider 提供 light / dark，localStorage 持久化</li>
-        <li>React Router 三个路由，path="*" 兜底</li>
+        <li>React Router 四个路由（含 /archive），path="*" 兜底</li>
       </ul>
 
       <p className="lead">

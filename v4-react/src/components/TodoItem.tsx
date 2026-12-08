@@ -12,6 +12,10 @@ export interface TodoItemProps {
 
 export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
   const { theme } = useTheme();
+
+  // 观测用：每渲染一条就打一行，输入框打字时看这里有没有被"顺手"带上
+  console.log(`[render] TodoItem #${todo.id} ${todo.text}`);
+
   const textClassName = todo.completed ? 'todo-text is-done' : 'todo-text';
   const itemClassName = `todo-item is-${theme}`;
 

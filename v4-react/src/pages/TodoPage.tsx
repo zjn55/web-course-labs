@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { Filter, Todo } from '../todo';
-import { addTodo, clearCompleted, countTodos, filterTodos, removeTodo, toggleTodo } from '../todo';
+import type { Filter } from '../todo';
+import { countTodos, filterTodos } from '../todo';
 import { loadTodos, saveTodos } from '../storage';
 import TodoForm from '../components/TodoForm';
 import TodoList from '../components/TodoList';
 import { useTheme } from '../components/ThemeContext';
+import { useTodos } from '../hooks/useTodos';
 
 const FILTERS: readonly { key: Filter; label: string }[] = [
   { key: 'all', label: '全部' },
@@ -12,55 +13,29 @@ const FILTERS: readonly { key: Filter; label: string }[] = [
   { key: 'completed', label: '已完成' },
 ];
 
-// TodoPage：由 W12 的 TodoApp 原样接管状态逻辑，业务代码一行没重写。
-// 页面级 state（todos / text / filter / 空输入提示）放在这里，
-// 离开 /todos 时组件卸载，回来时靠惰性初始化从 localStorage 恢复。
+// TodoPage（W14）：增删改逻辑整块交给 useTodos，页面只剩"界面状态"——
+// 输入框 text、筛选 filter、空输入提示。数据来源与持久化仍由本页决定：
+// 惰性初始化从 localStorage 读一次（loadTodos 作为初始化函数传进去），
+// 写入仍是本页唯一的那个 Effect。Hook 本身不管持久化。
 export default function TodoPage() {
-  const [todos, setTodos] = useState<Todo[]>(() => loadTodos());
+  const { todos, addTodo, toggleTodo, removeTodo, clearCompleted } = useTodos(loadTodos);
   const [text, setText] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [showEmptyError, setShowEmptyError] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
-  // 全应用唯一的写入副作用：todos 一变就整体写一次，其他地方一律不再调 saveTodos
+  // 全应用唯一的写入副作用：todos 一变就整体写一次
   useEffect(() => {
     saveTodos(todos);
   }, [todos]);
 
-  const commit = (mutator: (draft: Todo[]) => void): void => {
-    const draft = todos.map((todo) => ({ ...todo }));
-    mutator(draft);
-    setTodos(draft);
-  };
-
   const handleAdd = (): void => {
-    const draft = todos.map((todo) => ({ ...todo }));
-    addTodo(draft, text);
-    if (draft.length === todos.length) {
+    if (!addTodo(text)) {
       setShowEmptyError(true);
       return;
     }
     setShowEmptyError(false);
     setText('');
-    setTodos(draft);
-  };
-
-  const handleToggle = (id: number): void => {
-    commit((draft) => {
-      toggleTodo(draft, id);
-    });
-  };
-
-  const handleDelete = (id: number): void => {
-    commit((draft) => {
-      removeTodo(draft, id);
-    });
-  };
-
-  const handleClearCompleted = (): void => {
-    commit((draft) => {
-      clearCompleted(draft);
-    });
   };
 
   const visibleTodos = filterTodos(todos, filter);
@@ -69,7 +44,7 @@ export default function TodoPage() {
   return (
     <main className="app">
       <h1>
-        待办清单 <small>V4.0 RC</small>
+        待办清单 <small>V4.0</small>
         <button id="theme-btn" type="button" className="theme-btn" onClick={toggleTheme}>
           {theme === 'light' ? '切换深色' : '切换浅色'}
         </button>
@@ -96,12 +71,12 @@ export default function TodoPage() {
             </button>
           ))}
         </div>
-        <button id="clear-completed" type="button" className="clear" onClick={handleClearCompleted}>
+        <button id="clear-completed" type="button" className="clear" onClick={clearCompleted}>
           清除已完成
         </button>
       </section>
 
-      <TodoList todos={visibleTodos} onToggle={handleToggle} onDelete={handleDelete} />
+      <TodoList todos={visibleTodos} onToggle={toggleTodo} onDelete={removeTodo} />
 
       {visibleTodos.length === 0 && (
         <p id="empty-tip" className="empty-tip">
