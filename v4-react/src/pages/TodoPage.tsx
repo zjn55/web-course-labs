@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import type { Filter, Todo } from '../todo';
 import { addTodo, clearCompleted, countTodos, filterTodos, removeTodo, toggleTodo } from '../todo';
 import { loadTodos, saveTodos } from '../storage';
-import TodoForm from './TodoForm';
-import TodoList from './TodoList';
-import { useTheme } from './ThemeContext';
+import TodoForm from '../components/TodoForm';
+import TodoList from '../components/TodoList';
+import { useTheme } from '../components/ThemeContext';
 
 const FILTERS: readonly { key: Filter; label: string }[] = [
   { key: 'all', label: '全部' },
@@ -12,10 +12,10 @@ const FILTERS: readonly { key: Filter; label: string }[] = [
   { key: 'completed', label: '已完成' },
 ];
 
-// TodoApp 是唯一持有业务 state 的组件：todos / 输入框文字 / 筛选条件 / 空输入提示
-// 其余三个组件都是"哑组件"，只接收 props、只回调事件
-export default function TodoApp() {
-  // 惰性初始化：首帧直接从 localStorage 读一次，后面 reload 不会再把数据读回来覆盖 state
+// TodoPage：由 W12 的 TodoApp 原样接管状态逻辑，业务代码一行没重写。
+// 页面级 state（todos / text / filter / 空输入提示）放在这里，
+// 离开 /todos 时组件卸载，回来时靠惰性初始化从 localStorage 恢复。
+export default function TodoPage() {
   const [todos, setTodos] = useState<Todo[]>(() => loadTodos());
   const [text, setText] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
@@ -27,15 +27,12 @@ export default function TodoApp() {
     saveTodos(todos);
   }, [todos]);
 
-  // 所有增删改的统一入口：先浅拷贝出一份草稿，交给 todo.ts 里的纯函数改写，
-  // 再把这个"新数组引用"交给 setTodos —— 不原地改 state，React 才能识别到变化并重渲染
   const commit = (mutator: (draft: Todo[]) => void): void => {
     const draft = todos.map((todo) => ({ ...todo }));
     mutator(draft);
     setTodos(draft);
   };
 
-  // 添加：长度没变说明被业务规则拦下了（空串/纯空格），此时只提示、不清空输入框
   const handleAdd = (): void => {
     const draft = todos.map((todo) => ({ ...todo }));
     addTodo(draft, text);
@@ -72,7 +69,7 @@ export default function TodoApp() {
   return (
     <main className="app">
       <h1>
-        待办清单 <small>V4.0</small>
+        待办清单 <small>V4.0 RC</small>
         <button id="theme-btn" type="button" className="theme-btn" onClick={toggleTheme}>
           {theme === 'light' ? '切换深色' : '切换浅色'}
         </button>
