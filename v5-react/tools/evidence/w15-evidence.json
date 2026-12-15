@@ -1,0 +1,505 @@
+{
+  "app": "http://localhost:5175",
+  "listText": "把 useTodos 的假数据换成 /api/todos\n×\n补上三态、取消与重试\n×\n跑一次 Lighthouse\n×",
+  "statsText": "共 3 条 / 未完成 2 条 / 已完成 1 条（来自 /api/stats）",
+  "doubleClickCreated": 1,
+  "todoCount": 5,
+  "todos": [
+    {
+      "id": 1,
+      "text": "把 useTodos 的假数据换成 /api/todos",
+      "completed": false
+    },
+    {
+      "id": 2,
+      "text": "补上三态、取消与重试",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "text": "跑一次 Lighthouse",
+      "completed": true
+    },
+    {
+      "id": 4,
+      "text": "接口联调：新增一条任务",
+      "completed": false
+    },
+    {
+      "id": 5,
+      "text": "连点测试：只应有一条",
+      "completed": false
+    }
+  ],
+  "apiLog": [
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 200,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 500,
+      "mimeType": "text/html"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 500,
+      "mimeType": "text/html"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "POST",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 201,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "POST",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 201,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "POST",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/todos.ts"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/src/api/stats.ts"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/todos.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "response",
+      "url": "/src/api/stats.ts",
+      "status": 304,
+      "mimeType": "text/javascript"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/todos"
+    },
+    {
+      "stage": "request",
+      "method": "GET",
+      "url": "/api/stats"
+    },
+    {
+      "stage": "response",
+      "url": "/api/todos",
+      "status": 200,
+      "mimeType": "application/json"
+    },
+    {
+      "stage": "response",
+      "url": "/api/stats",
+      "status": 200,
+      "mimeType": "application/json"
+    }
+  ]
+}

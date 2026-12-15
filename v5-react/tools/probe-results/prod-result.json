@@ -1,0 +1,19 @@
+{
+  "typingRenderCount": 0,
+  "typingLogs": [],
+  "initialRenderCount": 3,
+  "initialLogs": [
+    "[render] TodoItem #1 任务A：写完实验报告",
+    "[render] TodoItem #2 任务B：跑通 useTodos",
+    "[render] TodoItem #3 任务C：观察重渲染"
+  ],
+  "toggleLogs": [
+    "[render] TodoItem #2 任务B：跑通 useTodos"
+  ],
+  "allConsole": [
+    "[render] TodoItem #1 任务A：写完实验报告",
+    "[render] TodoItem #2 任务B：跑通 useTodos",
+    "[render] TodoItem #3 任务C：观察重渲染",
+    "[render] TodoItem #2 任务B：跑通 useTodos"
+  ]
+}
