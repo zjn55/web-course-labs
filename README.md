@@ -14,6 +14,14 @@
   - `tools/`：渲染观测探针（无头浏览器 CDP），不参与构建，仅用于取证
   - `dist/`：构建产物，可直接双击 `dist/index.html` 查看效果
   - 开发：`npm install` → `npm run dev`；构建 `npm run build`；单测 `npm run test`
+- `v5-react/`：Todo V5.0（第十五周：对接 Mock API + 部署上线）
+  - `src/api/`：请求底座与接口封装（response.ok、运行时结构校验、四类错误分流）
+  - `src/hooks/useTodos.ts`：三态 + AbortController 取消 + 重试 + 防重复提交 + CRUD
+  - `src/hooks/useStats.ts`：统计区域独立三态（一个失败不整页空白）
+  - `mock/server.mjs`：开发用 Mock API（8787，Vite proxy 转发 `/api`）
+  - `src/mock/`：生产构建用 MSW 在浏览器里模拟后端
+  - `tools/capture-w15.mjs`、`tools/probe-prod.mjs`：CDP 取证脚本，截图落在 `tools/evidence/`
+  - 线上：<https://zjn55.github.io/web-course-labs/>
 
 ## 各周改动
 
@@ -24,6 +32,7 @@
 | 12 | 主题切换（Context）与 useEffect 持久化 |
 | 13 | 接入 React Router，拆成 Home / Todo / 404 三个页面 |
 | 14 | 抽 `useTodos` Hook、新增 ArchivePage、memo/useCallback/useMemo 消除冗余重渲染 |
+| 15 | V5.0：Fetch 对接 Mock API（GET/POST/PUT/DELETE）、三态与取消重试、两个独立 Hook、构建并部署到 GitHub Pages |
 
 ## 说明
 
